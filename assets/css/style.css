@@ -343,3 +343,6 @@ h1{font-size:28px} h2{font-size:26px}
 @media(max-width:860px){.post-layout{grid-template-columns:1fr;gap:36px}}
 .hero h1,.hero .subtitle{text-shadow:0 1px 10px rgba(0,0,0,.45)}
 .hero-inner{padding-top:110px}
+.page-banner{min-height:430px}
+.dta-intro .big{text-align:left;font-size:29px}
+@media(max-width:860px){.page-banner{min-height:280px}.dta-intro .big{text-align:center;font-size:22px}}
