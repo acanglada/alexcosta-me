@@ -16,9 +16,14 @@ This site collects his motorbike and travel adventures, photo journal, videos, p
 - [Video](https://www.alexcosta.me/video.html): Documentaries and video series, including Bluebanana, GoPro and The Pamir Highway.
 - [Podcasts](https://www.alexcosta.me/podcasts.html): el MekePod and other podcasts featuring Alex.
 - [Journal](https://www.alexcosta.me/journal.html): Photo memoirs from his expeditions.
-- [Thoughts](https://www.alexcosta.me/thoughts): Personal reflections on dreams, brands, love, hobbies and work-life balance.
+- [Thoughts](https://www.alexcosta.me/thoughts): Personal reflections on dreams, brands, hobbies and work-life balance.
 - [Resumé](https://www.alexcosta.me/resume.html): Professional background and projects.
 - [Contact](https://www.alexcosta.me/contact.html): Contact form; email alex@alexcosta.me.
+
+## Projects
+
+- [PostHero](https://www.posthero.app): Physical mail marketing platform for B2B and D2C brands, co-founded by Alex Costa.
+- [La MekeMeke](https://lamekemeke.my.canva.site/): Multi-sports club and community events founded by Alex Costa.
 
 ## Profiles
 
