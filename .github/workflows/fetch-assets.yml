@@ -1,15 +1,17 @@
 name: Fetch assets
 
 # Downloads the site photos listed in assets-manifest.tsv from the original
-# alexcosta.me (Weebly) site, optimises them the same way as the local copy
-# (max width per manifest row, JPEG quality 78) and commits them to
-# assets/img/. This exists because the images are binary and were not part of
-# the initial text-only upload to GitHub.
+# alexcosta.me (Weebly) site at full quality and commits them to assets/img/.
+# Quality policy (2026-12-14): if the source is already a JPEG no wider than
+# the manifest max_width (2400 photos / 2560 backgrounds) and needs no EXIF
+# rotation, the ORIGINAL BYTES are stored untouched (no recompression).
+# Otherwise it is resized with Lanczos and saved at JPEG quality 90.
+# Every run re-fetches ALL rows and overwrites, so quality upgrades apply to
+# images already in the repo. Its own commit only touches assets/img/ and
+# carries [skip ci], so it cannot retrigger itself.
 #
-# Run it once manually (Actions tab -> Fetch assets -> Run workflow) right
-# after the first push, before connecting Cloudflare Pages. It also runs when
-# the manifest changes. Its own commit only touches assets/img/ and carries
-# [skip ci], so it cannot retrigger itself.
+# IMPORTANT: run this while the original Weebly site is still live
+# (cancelled, service until 29/12/2026).
 
 on:
   workflow_dispatch:
@@ -36,7 +38,7 @@ jobs:
       - name: Install Pillow
         run: python3 -m pip install --quiet Pillow
 
-      - name: Download and optimise images from the manifest
+      - name: Download images from the manifest at full quality
         id: fetch
         env:
           PYTHONUNBUFFERED: "1"
@@ -73,14 +75,9 @@ jobs:
 
           def process(row):
               path, url, max_w, kind = row
-              if os.path.exists(path) and os.path.getsize(path) > 0:
-                  return (path, "skipped", "")
               try:
                   os.makedirs(os.path.dirname(path), exist_ok=True)
                   if kind == "favicon-crop":
-                      # Crop from the already-fetched local photo when present
-                      # (its filename embeds sha1(source_url)[:8]), matching
-                      # how the local copy was made; else download the source.
                       digest = hashlib.sha1(url.encode()).hexdigest()[:8]
                       local = glob.glob(f"assets/img/*-{digest}.jpg")
                       if local:
@@ -92,6 +89,15 @@ jobs:
                       im.save(path, "PNG")
                       return (path, "fetched", "")
                   raw = download(url)
+                  probe = Image.open(io.BytesIO(raw))
+                  orientation = probe.getexif().get(274, 1)
+                  # Keep original bytes: already JPEG, fits max_width,
+                  # no EXIF rotation needed -> zero recompression loss.
+                  if (probe.format == "JPEG" and probe.width <= max_w
+                          and orientation in (None, 1)):
+                      with open(path, "wb") as fh:
+                          fh.write(raw)
+                      return (path, "original", "")
                   im = ImageOps.exif_transpose(Image.open(io.BytesIO(raw)))
                   if im.mode in ("RGBA", "LA", "P"):
                       bg = Image.new("RGB", im.size, (255, 255, 255))
@@ -105,22 +111,22 @@ jobs:
                           (max_w, round(im.height * max_w / im.width)),
                           Image.LANCZOS,
                       )
-                  im.save(path, "JPEG", quality=78, optimize=True,
+                  im.save(path, "JPEG", quality=90, optimize=True,
                           progressive=True)
                   return (path, "fetched", "")
               except Exception as exc:  # noqa: BLE001 - one bad image must not sink the run
                   return (path, "failed", f"{url} :: {exc}")
 
-          fetched = skipped = 0
+          fetched = original = 0
           failures = []
 
           def tally(result):
-              global fetched, skipped
+              global fetched, original
               path, status, detail = result
               if status == "fetched":
                   fetched += 1
-              elif status == "skipped":
-                  skipped += 1
+              elif status == "original":
+                  original += 1
               else:
                   failures.append(detail)
                   print(f"FAILED {path}: {detail}", flush=True)
@@ -130,17 +136,17 @@ jobs:
           with ThreadPoolExecutor(max_workers=8) as pool:
               for result in pool.map(process, photos):
                   tally(result)
-          # Favicon crop last, sequentially: it reuses a fetched photo.
           for row in crops:
               tally(process(row))
-          print(f"Fetched: {fetched}  Skipped (already present): {skipped}  "
+          print(f"Original bytes kept: {original}  Re-encoded q90: {fetched}  "
                 f"Failed: {len(failures)}", flush=True)
 
           summary = os.environ.get("GITHUB_STEP_SUMMARY")
           if summary:
               with open(summary, "a", encoding="utf-8") as fh:
-                  fh.write(f"### Fetch assets\n\n- Fetched: {fetched}\n"
-                           f"- Skipped: {skipped}\n- Failed: {len(failures)}\n")
+                  fh.write(f"### Fetch assets\n\n- Original bytes: {original}\n"
+                           f"- Re-encoded q90: {fetched}\n"
+                           f"- Failed: {len(failures)}\n")
                   for detail in failures:
                       fh.write(f"  - `{detail}`\n")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
@@ -153,9 +159,9 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets/img
           if git diff --cached --quiet; then
-            echo "No new images to commit."
+            echo "No image changes to commit."
           else
-            git commit -m "Fetch site images from original alexcosta.me [skip ci]"
+            git commit -m "Fetch site images at full quality from original alexcosta.me [skip ci]"
             git push
           fi
 
