@@ -12,24 +12,12 @@
   // MORE dropdown (tap support; hover handled in CSS)
   document.querySelectorAll('.dropdown > button').forEach(function (btn) {
     btn.addEventListener('click', function (e) {
-      if (window.innerWidth <= 860) {
+      if (true) {
         e.preventDefault();
         btn.parentElement.classList.toggle('open');
       }
     });
   });
-  // Rotating hero background (home), like the original
-  var hero = document.querySelector('[data-hero-images]');
-  if (hero) {
-    var imgs = hero.getAttribute('data-hero-images').split('|').filter(Boolean);
-    if (imgs.length > 1) {
-      var i = 0;
-      setInterval(function () {
-        i = (i + 1) % imgs.length;
-        hero.style.backgroundImage = "url('" + imgs[i] + "')";
-      }, 7000);
-    }
-  }
   // Forms: endpoint is configured per form via data-endpoint (Formspree).
   // Until a real endpoint is set, show a clear notice instead of failing silently.
   document.querySelectorAll('form[data-endpoint]').forEach(function (form) {

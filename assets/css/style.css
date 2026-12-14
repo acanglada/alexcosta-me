@@ -346,3 +346,14 @@ h1{font-size:28px} h2{font-size:26px}
 .page-banner{min-height:430px}
 .dta-intro .big{text-align:left;font-size:29px}
 @media(max-width:860px){.page-banner{min-height:280px}.dta-intro .big{text-align:center;font-size:22px}}
+
+/* banners grandes (peticion Alex 2026-12-14) */
+.hero{min-height:74vh;background-position:center 62%}
+.page-banner{min-height:70vh;background-position:center 68%}
+.dropdown-menu{top:100%;margin-top:0}
+@media(max-width:860px){
+  .hero{min-height:68vh;background-position:center 60%}
+  .page-banner{min-height:56vh;background-position:center 65%}
+}
+.center-title{font-size:40px}
+@media(max-width:860px){.center-title{font-size:30px}}
