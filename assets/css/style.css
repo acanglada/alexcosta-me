@@ -357,3 +357,28 @@ h1{font-size:28px} h2{font-size:26px}
 }
 .center-title{font-size:40px}
 @media(max-width:860px){.center-title{font-size:30px}}
+
+/* ---------- Resume (rebuilt from original 2026-12-15) ---------- */
+.resume{padding-top:44px;padding-bottom:70px}
+.resume-title{text-align:center;font-size:28px;margin-bottom:36px}
+.resume-top{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+.resume-photo{width:100%}
+.resume-intro p{margin-bottom:22px}
+.resume-intro h2{font-size:26px;margin:30px 0 18px}
+.resume-rule{border:0;border-top:1px solid var(--line);margin:44px 0}
+.resume-cols{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+.resume h2{font-size:26px;margin-bottom:20px}
+.resume-work p,.resume-side p{margin-bottom:24px}
+.resume-work a,.resume-intro a{text-decoration:underline;color:var(--grey)}
+.resume-work a strong{color:var(--grey)}
+.resume-past{font-style:italic}
+.resume-side-cols{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:8px}
+.resume-side-cols p{line-height:1.9}
+.resume-articles-title{font-size:26px;margin-bottom:26px}
+.resume-articles{display:grid;grid-template-columns:1fr 1fr;gap:44px 34px}
+.resume-articles img{width:100%;aspect-ratio:2.15/1;object-fit:cover}
+.resume-articles h3{font-size:24px;margin:22px 0 14px}
+.resume-articles a:hover{text-decoration:none}
+.resume-articles a:hover h3{text-decoration:underline}
+@media(max-width:860px){.resume-top,.resume-cols,.resume-articles{grid-template-columns:1fr}.resume-side-cols{grid-template-columns:1fr 1fr}}
+.resume strong{font-weight:700;color:#4a4a4a}

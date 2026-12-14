@@ -2,3 +2,13 @@
 /blog.html /blog 301
 /thoughts.html /thoughts 301
 /index.html / 301
+
+/1/post/:year/:month/:slug.html /blog/:slug 301
+/blog/archives/* /blog 301
+/blog/category/* /blog 301
+/blog/previous/* /blog 301
+/thoughts/archives/* /thoughts 301
+/thoughts/category/* /thoughts 301
+/thoughts/previous/* /thoughts 301
+/thoughts/about-love /thoughts 301
+/thoughts/about-love/ /thoughts 301
