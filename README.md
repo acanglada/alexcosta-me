@@ -117,3 +117,5 @@ script kept outside this repo (`alexcosta-me-build/tools/build_site.py`).
 Push to GitHub and Cloudflare Pages redeploys automatically.
 
 <!-- redeploy 2026-12-14 fonts/pages -->
+
+<!-- redeploy 2026-12-15 -->
