@@ -115,3 +115,5 @@ Until then, submitting shows a notice asking visitors to email Alex directly.
 Edit the HTML directly, or regenerate from the extraction data with the build
 script kept outside this repo (`alexcosta-me-build/tools/build_site.py`).
 Push to GitHub and Cloudflare Pages redeploys automatically.
+
+<!-- redeploy 2026-12-14 fonts/pages -->
