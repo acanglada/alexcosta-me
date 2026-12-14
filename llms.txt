@@ -1,0 +1,31 @@
+# Alex Costa
+
+> Alex Costa is an adventurer and entrepreneur born in Barcelona, where he currently lives, having also lived in various countries around the world. His professional background is in technology, marketing and sports; he worked at GoPro for a few years in photography. He founded the amateur multi-sports club La MekeMeke, co-founded a digital marketing agency, runs Haan's ecommerce, owns the production company ThrottleWorks Studios, is building PostHero, and is part of the teams behind the sports communities @petrocamp, @thepowguide and @rallybikes. In 2025 he crossed the entire length of Africa on a motorbike (Down to Africa, Barcelona to Cape Town).
+
+This site collects his motorbike and travel adventures, photo journal, videos, podcasts, personal reflections, travel guides and trip offers.
+
+## Main sections
+
+- [About](https://www.alexcosta.me/): Who Alex Costa is and the projects he runs.
+- [Adventures](https://www.alexcosta.me/adventure-blog.html): Travel journal of motorbike and adventure expeditions.
+- [Adventure Blog](https://www.alexcosta.me/blog): Stories from Indonesia, Peru, Bolivia, Japan, the Pamir Highway, Morocco, India, Africa and more.
+- [Down to Africa](https://www.alexcosta.me/downtoafrica.html): The 2025 motorbike crossing of Africa from Barcelona to Cape Town with Lucas and Pablo.
+- [Moto Productions](https://www.alexcosta.me/throttleworks.html): ThrottleWorks Studios, a one-stop moto production shop for studios.
+- [Book a Trip](https://www.alexcosta.me/travel.html): Recreate one of Alex's trips with his contacts and guidance.
+- [Buy My Travel Guides](https://www.alexcosta.me/guias.html): Travel guides for sale.
+- [Video](https://www.alexcosta.me/video.html): Documentaries and video series, including Bluebanana, GoPro and The Pamir Highway.
+- [Podcasts](https://www.alexcosta.me/podcasts.html): el MekePod and other podcasts featuring Alex.
+- [Journal](https://www.alexcosta.me/journal.html): Photo memoirs from his expeditions.
+- [Thoughts](https://www.alexcosta.me/thoughts): Personal reflections on dreams, brands, love, hobbies and work-life balance.
+- [Resumé](https://www.alexcosta.me/resume.html): Professional background and projects.
+- [Contact](https://www.alexcosta.me/contact.html): Contact form; email alex@alexcosta.me.
+
+## Profiles
+
+- Instagram: https://www.instagram.com/alexcosta.a/
+- LinkedIn: https://linkedin.com/in/alexcosta96
+- YouTube: https://youtube.com/user/AlexitoC96
+
+## Optional
+
+- [Sitemap](https://www.alexcosta.me/sitemap.xml): Full list of pages.
