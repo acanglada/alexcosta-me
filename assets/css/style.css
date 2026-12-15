@@ -403,3 +403,61 @@ h1{font-size:28px} h2{font-size:26px}
 .about-grid a:hover,.prose a:hover,.prose-flat a:hover,.page-intro a:hover,.post-body a:hover{color:var(--ink)}
 @media(max-width:860px){.hero .subtitle{max-width:300px}.hero h1,.hero .subtitle{text-shadow:0 1px 6px rgba(0,0,0,.35)}}
 .about-grid strong,.prose strong{font-weight:700;color:#4a4a4a}
+
+/* ---------- Texto un poco más grande (petición Alex 2026-12-15): base 14px -> 16px ---------- */
+body{font-size:16px;line-height:1.7}
+.logo{font-size:14px}
+.main-nav>a,.dropdown>button{font-size:12px}
+.dropdown-menu a{font-size:13px}
+h1{font-size:30px} h2{font-size:28px}
+.page-intro h1{font-size:26px}
+.center-title{font-size:42px}
+.prose h2,.prose-flat h2{font-size:26px}
+.prose h3{font-size:22px}
+.prose blockquote{font-size:22px}
+.prose .meta{font-size:13px}
+.hero .subtitle{font-size:14.5px}
+.btn{font-size:11px}
+.why h2{font-size:28px}
+.why p{font-size:16px}
+.about-grid h2{font-size:26px}
+.card h3{font-size:24px}
+.card p{font-size:16px}
+.card .card-meta{font-size:12px}
+.masonry .card h3{font-size:15px}
+.read-more{font-size:10px}
+.gallery figcaption{font-size:14px}
+.video-grid h3{font-size:22px}
+.dark-section h2{font-size:32px}
+.dark-section p{font-size:15px}
+.cream-section h2{font-size:30px}
+.dta-intro .big{font-size:31px}
+.social-labels h3{font-size:22px}
+.news-grid h3{font-size:16px}
+.contact-band h2{font-size:32px}
+.contact-cols h3{font-size:21px}
+.work-grid h3{font-size:17px}
+.work-grid p{font-size:15px}
+.post-title{font-size:24px}
+.post-body .meta{font-size:14px}
+.post-side h3{font-size:18px}
+.resume-title{font-size:30px}
+.resume-intro h2,.resume h2,.resume-articles-title{font-size:28px}
+.resume-articles h3{font-size:25px}
+.form-wrap h2{font-size:26px}
+.field label{font-size:11px}
+.field input,.field textarea,.field select{font-size:16px}
+.form-note{font-size:13px}
+.form-status{font-size:16px}
+.req-note{font-size:11px}
+.footer-band .band-name{font-size:13px}
+.footer-band .band-city{font-size:14px}
+.copyright{font-size:10px}
+@media(max-width:860px){
+  .center-title{font-size:32px}
+  .dta-intro .big{font-size:24px}
+  .hero h1{font-size:32px}
+  .hero .subtitle{font-size:13.5px}
+  .hero-buttons .btn{font-size:11px}
+  .logo{font-size:17px}
+}
