@@ -36,9 +36,12 @@
       e.preventDefault();
       var btn = form.querySelector('[type=submit]');
       if (btn) btn.disabled = true;
+      var data = new FormData(form);
+      var emailField = form.querySelector('input[type=email]');
+      if (emailField && emailField.value) data.set('_replyto', emailField.value);
       fetch(endpoint, {
         method: 'POST',
-        body: new FormData(form),
+        body: data,
         headers: { 'Accept': 'application/json' }
       }).then(function (r) {
         if (status) {
